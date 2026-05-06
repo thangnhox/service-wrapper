@@ -1,0 +1,12 @@
+[package]
+name = "service-wrapper"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Used for signals, waitpid, and process ids
+nix = { version = "0.28.0", features = ["process", "signal", "fs", "term"] }
+# Used to reliably intercept system signals asynchronously 
+signal-hook = "0.3.17"
+# Used for the raw prctl syscall
+libc = "0.2.153"
